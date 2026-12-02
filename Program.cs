@@ -17,6 +17,36 @@ class Program
 {
     static void Main(string[] args)
     {
+        string[] itemName = { "sword","axe","apple","notch apple"};
+        int[] itemQuantity = { 1, 1, 30, 5};
+        int[] itemValue = { 100,100,10,500};
+        for (int i = 0; i < itemName.Length; i++)
+        {
+            Console.WriteLine((i+1) +  ". " + itemName[i] + " - quantity: " + itemQuantity[i] + " - value: " + itemValue[i]);
+        }
         
+        Console.WriteLine();
+        Console.WriteLine("Nombre d'éléments dans l'inventaire: " +  itemName.Length);
+        
+        Console.WriteLine();
+        int totalValue = 0;
+        for (int i = 0; i < itemName.Length; i++)
+        {
+            totalValue += itemValue[i];
+        }
+        Console.WriteLine("La valeur totale de l'inventaire est: " + totalValue);
+        
+        Console.WriteLine();
+        int highestValue = 0;
+        string highestValueItem = "";
+        for (int i = 0; i < itemName.Length; i++)
+        {
+            if (itemValue[i] > highestValue)
+            {
+                highestValue = itemValue[i];
+                highestValueItem = itemName[i];
+            }
+        }
+        Console.WriteLine("L'item le plus cher de l'inventaire est: " + highestValueItem);
     }
 }
